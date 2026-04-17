@@ -1,0 +1,15 @@
+section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+input {
+  background-color: rgb(133, 125, 125);
+}
+
+label {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
