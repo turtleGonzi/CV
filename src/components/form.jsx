@@ -1,19 +1,6 @@
 import Input from "./input";
 
-export default function Form({ formData, setData, save }) {
-  const clickHandler = function (e, name) {
-    return setData((prev) => {
-      for (const [a, b] of Object.entries(prev)) {
-        for (const c of b) {
-          if (c.name === name) {
-            c.value = e.target.value;
-          }
-        }
-      }
-      return prev;
-    });
-  };
-
+export default function Form({ testFunc, test, formData, save, clickHandler }) {
   const addItems = function (data) {
     return data.map((item) => {
       return (
@@ -21,6 +8,7 @@ export default function Form({ formData, setData, save }) {
           key={item.name}
           name={item.name}
           type={item.type}
+          value={item.value}
           clickHandler={clickHandler}
         />
       );
@@ -44,7 +32,8 @@ export default function Form({ formData, setData, save }) {
         <h1>Education:</h1>
         {itemsPractical}
       </section>
-      <button className="save" onClick={save}>
+      <input value={test} onChange={(e) => testFunc(e)}></input>
+      <button className="save" onClick={(e) => save(e)}>
         Save
       </button>
     </form>
