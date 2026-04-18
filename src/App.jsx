@@ -14,7 +14,7 @@ function App() {
     education: [
       {
         name: "Název školy",
-        value: "Česká zemědělská univerzita v Praze",
+        value: "",
         type: "text",
       },
       { name: "Titul", value: "", type: "text" },
