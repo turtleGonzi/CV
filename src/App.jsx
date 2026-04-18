@@ -1,15 +1,15 @@
 import { useState } from "react";
 import Form from "./components/form";
-import CV from "./components/cv";
+import CV from "./components/cv.jsx";
 import "./App.css";
 
 function App() {
   const [data, setData] = useState({
     general: [
-      { name: "Jméno", value: null, type: "text" },
-      { name: "Přijmení", value: "Nikolov", type: "text" },
-      { name: "E-mail", value: "nikojan@seznam.cz", type: "email" },
-      { name: "Tel. číslo", value: "+420 737 018 127", type: "text" },
+      { name: "Jméno", value: "", type: "text" },
+      { name: "Přijmení", value: "", type: "text" },
+      { name: "E-mail", value: "", type: "email" },
+      { name: "Tel. číslo", value: "", type: "text" },
     ],
     education: [
       {
@@ -17,20 +17,28 @@ function App() {
         value: "Česká zemědělská univerzita v Praze",
         type: "text",
       },
-      { name: "Titul", value: "Bc.", type: "text" },
-      { name: "Datum studia", value: "2020-10-05", type: "date" },
+      { name: "Titul", value: "", type: "text" },
+      { name: "Datum studia", value: "", type: "date" },
     ],
     experience: [
-      { name: "Název firmy", value: "Moneta", type: "text" },
-      { name: "Pozice", value: "Osobní bankéř", type: "text" },
-      { name: "Odpovědnost", value: "Všechno", type: "text" },
-      { name: "Od", value: "2020-06-01", type: "date" },
-      { name: "Do", value: "2021-05-20", type: "date" },
+      { name: "Název firmy", value: "", type: "text" },
+      { name: "Pozice", value: "", type: "text" },
+      { name: "Odpovědnost", value: "", type: "text" },
+      { name: "Od", value: "", type: "date" },
+      { name: "Do", value: "", type: "date" },
     ],
   });
 
   const [saved, setSaved] = useState(false);
 
+  const changeBackgroundColor = function () {
+    const all = document.querySelector("*");
+    all.style.backgroundColor = saved
+      ? "rgb(177, 155, 155)"
+      : "rgb(51, 47, 47)";
+  };
+
+  changeBackgroundColor();
   const clickHandler = function (e, name) {
     setData((prev) => {
       const newObj = {};

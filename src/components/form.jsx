@@ -1,6 +1,6 @@
 import Input from "./input";
 
-export default function Form({ testFunc, test, formData, save, clickHandler }) {
+export default function Form({ formData, save, clickHandler }) {
   const addItems = function (data) {
     return data.map((item) => {
       return (
@@ -32,7 +32,6 @@ export default function Form({ testFunc, test, formData, save, clickHandler }) {
         <h1>Education:</h1>
         {itemsPractical}
       </section>
-      <input value={test} onChange={(e) => testFunc(e)}></input>
       <button className="save" onClick={(e) => save(e)}>
         Save
       </button>

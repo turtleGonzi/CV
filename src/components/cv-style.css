@@ -1,0 +1,26 @@
+.cv {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  border: 2px solid black;
+  min-width: 700px;
+  padding: 30px;
+}
+
+.cv-general,
+.cv-education div,
+.cv-experience div {
+  display: flex;
+  gap: 20px;
+}
+
+.cv > h1 {
+  margin-bottom: 0;
+}
+
+.cv-education,
+.cv-experience {
+  display: flex;
+  flex-direction: column;
+}
